@@ -1,6 +1,6 @@
 @{
     RootModule           = 'xDlabs.PublicTools.psm1'
-    ModuleVersion        = '0.1.0'
+    ModuleVersion        = '0.1.1'
     GUID                 = 'b7e4c1a2-9d3f-4b8e-a123-5c6d7e8f9a01'
     Author               = 'xDlabs'
     CompanyName          = 'xDlabs'
