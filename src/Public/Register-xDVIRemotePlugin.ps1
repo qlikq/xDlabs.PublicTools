@@ -32,6 +32,9 @@ function Register-xDVIRemotePlugin {
     .PARAMETER AdminEmail
         Administrator email required by vCenter ExtensionServerInfo (defaults to 'admin@xdlabs.io').
 
+    .PARAMETER ServerThumbprint
+        Optional SHA-256 TLS certificate thumbprint (colon-separated). If omitted, it is fetched automatically from ManifestUrl.
+
     .EXAMPLE
         Register-xDVIRemotePlugin -Key 'com.xdlabs.aaapermission' -Version '0.1.0' -Label 'AAAPermission' -ManifestUrl 'https://192.168.1.36:8443/vsphere-plugin/plugin.json'
 
@@ -67,7 +70,10 @@ function Register-xDVIRemotePlugin {
         [string]$Company = 'xDlabs Grzegorz Kulikowski',
 
         [Parameter()]
-        [string]$AdminEmail = 'admin@xdlabs.io'
+        [string]$AdminEmail = 'admin@xdlabs.io',
+
+        [Parameter()]
+        [string]$ServerThumbprint
     )
 
     if ($Server) {
@@ -76,6 +82,21 @@ function Register-xDVIRemotePlugin {
 
     if (-not $PSCmdlet.ShouldProcess($Key, "Register vSphere Client Remote Plugin ($ManifestUrl)")) {
         return
+    }
+
+    if (-not $ServerThumbprint) {
+        try {
+            $uri = [uri]$ManifestUrl
+            $tcp = [System.Net.Sockets.TcpClient]::new($uri.Host, $uri.Port)
+            $ssl = [System.Net.Security.SslStream]::new($tcp.GetStream(), $false, { $true })
+            $ssl.AuthenticateAsClient($uri.Host)
+            $cert2 = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($ssl.RemoteCertificate)
+            $sha256 = $cert2.GetCertHashString([System.Security.Cryptography.HashAlgorithmName]::SHA256)
+            $ServerThumbprint = ($sha256 -replace '(.{2})(?!$)', '$1:').ToUpperInvariant()
+            $ssl.Dispose(); $tcp.Dispose()
+        } catch {
+            Write-Verbose "Could not auto-fetch TLS thumbprint from ${ManifestUrl}: $_"
+        }
     }
 
     $extMgr = Get-View -Id 'ExtensionManager' -ErrorAction Stop
@@ -90,6 +111,7 @@ function Register-xDVIRemotePlugin {
     $clientInfo.Type = 'vsphere-client-remote'
     $clientInfo.Url = $ManifestUrl
     $clientInfo.Description = $desc
+    if ($ServerThumbprint) { $clientInfo.ServerThumbprint = $ServerThumbprint }
 
     $serverInfo = [VMware.Vim.ExtensionServerInfo]::new()
     $serverInfo.Company = $Company
@@ -97,6 +119,7 @@ function Register-xDVIRemotePlugin {
     $serverInfo.Type = 'HTTPS'
     $serverInfo.Url = $ManifestUrl
     $serverInfo.Description = $desc
+    if ($ServerThumbprint) { $serverInfo.ServerThumbprint = $ServerThumbprint }
 
     $ext = [VMware.Vim.Extension]::new()
     $ext.Key = $Key
