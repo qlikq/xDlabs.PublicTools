@@ -1,3 +1,14 @@
+```text
+             .oo.
+           .o$$$$$o.       o$             .o$
+           $$$'   `$$$o.   $$             $$$
+ o$    $o  $$$      `$$$   $$  .o$$$o.    $$$$$o.  .o$$o.
+   `$..$'.  $$$      $$$.  $$      `$$    $$' `$$  $$'
+     .$$.`:. $$$    o$$':  $$  .o$$$$$    $$   $$  `$$$$o.
+   .$$'`$$.:: $$$oo$$$'.:  $$  $$' `$$    $$$  $$      `$$
+   $'    `$'   `$$$$$"'.:' $$  `$$$$$$$   `$$$$$' `$$$$$'      \>xDlabs.iNfO
+```
+
 # xDlabs.PublicTools
 
 A simple, public PowerShell 7 toolkit for day-to-day infrastructure and VMware vSphere automation.
