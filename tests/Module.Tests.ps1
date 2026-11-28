@@ -20,6 +20,7 @@ Describe 'xDlabs.PublicTools' {
 
     It 'Registers remote plugin via mocked ExtensionManager' {
         $mockExtMgr = [PSCustomObject]@{}
+        $mockExtMgr | Add-Member -MemberType ScriptMethod -Name 'FindExtension' -Value { param($k) $null }
         $mockExtMgr | Add-Member -MemberType ScriptMethod -Name 'RegisterExtension' -Value { param($e) $script:capturedExt = $e }
 
         Mock -ModuleName 'xDlabs.PublicTools' Get-View { return $mockExtMgr }

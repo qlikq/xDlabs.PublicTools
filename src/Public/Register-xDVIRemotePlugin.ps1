@@ -107,12 +107,19 @@ function Register-xDVIRemotePlugin {
     $ext.Client = @($clientInfo)
     $ext.Server = @($serverInfo)
 
-    $extMgr.RegisterExtension($ext)
+    $existing = $extMgr.FindExtension($Key)
+    if ($existing) {
+        $extMgr.UpdateExtension($ext)
+        $status = 'Updated'
+    } else {
+        $extMgr.RegisterExtension($ext)
+        $status = 'Registered'
+    }
 
     return [ordered]@{
         key         = $Key
         version     = $Version
         manifestUrl = $ManifestUrl
-        status      = 'Registered'
+        status      = $status
     }
 }
