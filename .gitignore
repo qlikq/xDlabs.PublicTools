@@ -1,0 +1,4 @@
+Output/
+*.zip
+.env
+AGENTS.local.md
