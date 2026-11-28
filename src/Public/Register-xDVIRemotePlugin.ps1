@@ -1,47 +1,46 @@
 function Register-xDVIRemotePlugin {
     <#
     .SYNOPSIS
-        Rejestruje wtyczke (Remote Plugin) w vCenter, zeby pojawila sie w menu vSphere Client.
+        Registers a vSphere Client Remote Plugin in vCenter so it appears in the vSphere Client UI.
 
     .DESCRIPTION
-        Wyobraz sobie, ze masz wlasna aplikacje webowa (np. AAAPermission) i chcesz, zeby
-        vCenter wiedzial o niej i pokazywal ja w swoim menu. Ta funkcja wysyla do vCenter
-        wizytowke aplikacji (nazwe, wersje i adres HTTPS do pliku plugin.json) przez
-        ExtensionManager.
+        Imagine you built a custom web app (like AAAPermission) and want vCenter to know about it
+        and show it inside the vSphere Client menu. This function sends your app's business card
+        (key, version, and HTTPS URL to plugin.json) to vCenter's ExtensionManager.
 
     .PARAMETER Key
-        Unikalny identyfikator wtyczki (np. 'com.xdlabs.aaapermission').
+        Unique plugin identifier (e.g. 'com.xdlabs.aaapermission').
 
     .PARAMETER Version
-        Wersja wtyczki (np. '0.1.0').
+        Plugin version (e.g. '0.1.0').
 
     .PARAMETER Label
-        Krotka nazwa wyswietlana uzytkownikowi w vSphere Client (np. 'AAAPermission').
+        Short display name shown in the vSphere Client UI (e.g. 'AAAPermission').
 
     .PARAMETER Summary
-        Krotki opis, co robi wtyczka. Domyslnie taki sam jak Label.
+        Short description of what the plugin does. Defaults to Label.
 
     .PARAMETER ManifestUrl
-        Pelny adres HTTPS do pliku plugin.json (np. 'https://aaaperm.greg.labs:8443/vsphere-plugin/plugin.json').
+        Full HTTPS URL to the plugin.json manifest (e.g. 'https://192.168.1.36:8443/vsphere-plugin/plugin.json').
 
     .PARAMETER Server
-        Opcjonalny adres vCenter (np. 'vc005.greg.labs'). Jesli podany, funkcja najpierw polaczy sie przez Connect-VIServer.
+        Optional vCenter server address (e.g. 'vc005.greg.labs'). If provided, connects via Connect-VIServer first.
 
     .PARAMETER Company
-        Nazwa firmy / vendora wymagana przez vCenter ExtensionServerInfo (domyslnie 'xDlabs Grzegorz Kulikowski').
+        Vendor/company name required by vCenter ExtensionServerInfo (defaults to 'xDlabs Grzegorz Kulikowski').
 
     .PARAMETER AdminEmail
-        Adres e-mail administratora wymagany przez vCenter ExtensionServerInfo (domyslnie 'admin@xdlabs.io').
+        Administrator email required by vCenter ExtensionServerInfo (defaults to 'admin@xdlabs.io').
 
     .EXAMPLE
-        Register-xDVIRemotePlugin -Key 'com.xdlabs.aaapermission' -Version '0.1.0' -Label 'AAAPermission' -ManifestUrl 'https://aaaperm.greg.labs:8443/vsphere-plugin/plugin.json'
+        Register-xDVIRemotePlugin -Key 'com.xdlabs.aaapermission' -Version '0.1.0' -Label 'AAAPermission' -ManifestUrl 'https://192.168.1.36:8443/vsphere-plugin/plugin.json'
 
-        Rejestruje wtyczke AAAPermission na aktualnie polaczonym serwerze vCenter.
+        Registers the AAAPermission plugin on the currently connected vCenter server.
 
     .EXAMPLE
-        Register-xDVIRemotePlugin -Server 'vc005.greg.labs' -Key 'com.xdlabs.aaapermission' -Version '0.1.0' -Label 'AAAPermission' -ManifestUrl 'https://aaaperm.greg.labs:8443/vsphere-plugin/plugin.json'
+        Register-xDVIRemotePlugin -Server 'vc005.greg.labs' -Key 'com.xdlabs.aaapermission' -Version '0.1.0' -Label 'AAAPermission' -ManifestUrl 'https://192.168.1.36:8443/vsphere-plugin/plugin.json'
 
-        Laczy sie z vc005.greg.labs i rejestruje wtyczke AAAPermission.
+        Connects to vc005.greg.labs and registers the AAAPermission plugin.
     #>
     [CmdletBinding(SupportsShouldProcess)]
     param(
