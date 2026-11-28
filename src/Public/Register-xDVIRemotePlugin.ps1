@@ -27,6 +27,9 @@ function Register-xDVIRemotePlugin {
     .PARAMETER Server
         Opcjonalny adres vCenter (np. 'vc005.greg.labs'). Jesli podany, funkcja najpierw polaczy sie przez Connect-VIServer.
 
+    .PARAMETER Company
+        Nazwa firmy / vendora wymagana przez vCenter ExtensionServerInfo (domyslnie 'xDlabs Grzegorz Kulikowski').
+
     .EXAMPLE
         Register-xDVIRemotePlugin -Key 'com.xdlabs.aaapermission' -Version '0.1.0' -Label 'AAAPermission' -ManifestUrl 'https://aaaperm.greg.labs:8443/vsphere-plugin/plugin.json'
 
@@ -56,7 +59,10 @@ function Register-xDVIRemotePlugin {
         [string]$ManifestUrl,
 
         [Parameter()]
-        [string]$Server
+        [string]$Server,
+
+        [Parameter()]
+        [string]$Company = 'xDlabs Grzegorz Kulikowski'
     )
 
     if ($Server) {
@@ -75,11 +81,13 @@ function Register-xDVIRemotePlugin {
 
     $clientInfo = [VMware.Vim.ExtensionClientInfo]::new()
     $clientInfo.Version = $Version
+    $clientInfo.Company = $Company
     $clientInfo.Type = 'vsphere-client-remote'
     $clientInfo.Url = $ManifestUrl
     $clientInfo.Description = $desc
 
     $serverInfo = [VMware.Vim.ExtensionServerInfo]::new()
+    $serverInfo.Company = $Company
     $serverInfo.Type = 'HTTPS'
     $serverInfo.Url = $ManifestUrl
     $serverInfo.Description = $desc
@@ -87,6 +95,8 @@ function Register-xDVIRemotePlugin {
     $ext = [VMware.Vim.Extension]::new()
     $ext.Key = $Key
     $ext.Version = $Version
+    $ext.Company = $Company
+    $ext.LastHeartbeatTime = (Get-Date).ToUniversalTime()
     $ext.Description = $desc
     $ext.Client = @($clientInfo)
     $ext.Server = @($serverInfo)
