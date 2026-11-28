@@ -111,7 +111,7 @@ function Register-xDVIRemotePlugin {
     $clientInfo.Type = 'vsphere-client-remote'
     $clientInfo.Url = $ManifestUrl
     $clientInfo.Description = $desc
-    if ($ServerThumbprint) { $clientInfo.ServerThumbprint = $ServerThumbprint }
+    if ($ServerThumbprint -and $clientInfo.PSObject.Properties['ServerThumbprint']) { $clientInfo.ServerThumbprint = $ServerThumbprint }
 
     $serverInfo = [VMware.Vim.ExtensionServerInfo]::new()
     $serverInfo.Company = $Company
@@ -119,7 +119,7 @@ function Register-xDVIRemotePlugin {
     $serverInfo.Type = 'HTTPS'
     $serverInfo.Url = $ManifestUrl
     $serverInfo.Description = $desc
-    if ($ServerThumbprint) { $serverInfo.ServerThumbprint = $ServerThumbprint }
+    if ($ServerThumbprint -and $serverInfo.PSObject.Properties['ServerThumbprint']) { $serverInfo.ServerThumbprint = $ServerThumbprint }
 
     $ext = [VMware.Vim.Extension]::new()
     $ext.Key = $Key
