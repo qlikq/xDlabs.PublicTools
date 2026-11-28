@@ -30,6 +30,9 @@ function Register-xDVIRemotePlugin {
     .PARAMETER Company
         Nazwa firmy / vendora wymagana przez vCenter ExtensionServerInfo (domyslnie 'xDlabs Grzegorz Kulikowski').
 
+    .PARAMETER AdminEmail
+        Adres e-mail administratora wymagany przez vCenter ExtensionServerInfo (domyslnie 'admin@xdlabs.io').
+
     .EXAMPLE
         Register-xDVIRemotePlugin -Key 'com.xdlabs.aaapermission' -Version '0.1.0' -Label 'AAAPermission' -ManifestUrl 'https://aaaperm.greg.labs:8443/vsphere-plugin/plugin.json'
 
@@ -62,7 +65,10 @@ function Register-xDVIRemotePlugin {
         [string]$Server,
 
         [Parameter()]
-        [string]$Company = 'xDlabs Grzegorz Kulikowski'
+        [string]$Company = 'xDlabs Grzegorz Kulikowski',
+
+        [Parameter()]
+        [string]$AdminEmail = 'admin@xdlabs.io'
     )
 
     if ($Server) {
@@ -88,6 +94,7 @@ function Register-xDVIRemotePlugin {
 
     $serverInfo = [VMware.Vim.ExtensionServerInfo]::new()
     $serverInfo.Company = $Company
+    $serverInfo.AdminEmail = @($AdminEmail)
     $serverInfo.Type = 'HTTPS'
     $serverInfo.Url = $ManifestUrl
     $serverInfo.Description = $desc
